@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金挖矿 - Gold Miner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏标题 -->
+        <div class="game-title">
+            <h1>🏆 黄金挖矿 🏆</h1>
+            <div class="game-info">
+                <div class="score">金币: <span id="score">0</span></div>
+                <div class="level">关卡: <span id="level">1</span></div>
+                <div class="target">目标: <span id="target">500</span></div>
+                <div class="time">时间: <span id="time">60</span>s</div>
+            </div>
+        </div>
+
+        <!-- 游戏主体 -->
+        <div class="game-area">
+            <!-- 矿工 -->
+            <div class="miner">
+                <div class="miner-body">👨‍🔧</div>
+                <div class="rope" id="rope"></div>
+                <div class="hook" id="hook">🪝</div>
+            </div>
+
+            <!-- 地下宝物 -->
+            <div class="underground">
+                <!-- 宝物将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 游戏控制按钮 -->
+        <div class="controls">
+            <button id="startBtn" class="btn">开始游戏</button>
+            <button id="restartBtn" class="btn">重新开始</button>
+        </div>
+
+        <!-- 游戏说明 -->
+        <div class="instructions">
+            <p>🎮 游戏说明：点击"开始游戏"或按空格键放下钩子抓取宝物！</p>
+            <p>💰 金币价值：大黄金(300) > 小黄金(100) > 钻石(200) > 石头(10)</p>
+        </div>
+
+        <!-- 游戏结果弹窗 -->
+        <div id="gameModal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modalTitle">恭喜过关！</h2>
+                <p id="modalMessage">你获得了 500 金币！</p>
+                <button id="nextLevelBtn" class="btn">下一关</button>
+                <button id="playAgainBtn" class="btn">再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

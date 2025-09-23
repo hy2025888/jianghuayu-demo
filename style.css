@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #87CEEB, #98FB98);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    width: 800px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.game-title {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    padding: 20px;
+    text-align: center;
+}
+
+.game-title h1 {
+    color: #8B4513;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #8B4513;
+}
+
+.game-area {
+    height: 500px;
+    background: linear-gradient(to bottom,
+        #87CEEB 0%,
+        #87CEEB 20%,
+        #DEB887 20%,
+        #8B4513 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.miner {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.miner-body {
+    font-size: 2em;
+    animation: miner-swing 3s infinite ease-in-out;
+}
+
+@keyframes miner-swing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.rope {
+    width: 3px;
+    background: #8B4513;
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 0;
+    transition: height 0.1s linear;
+}
+
+.hook {
+    position: absolute;
+    font-size: 1.5em;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 30px;
+    transition: top 0.1s linear;
+}
+
+.underground {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.treasure {
+    position: absolute;
+    cursor: pointer;
+    font-size: 2em;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.treasure:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.treasure.caught {
+    animation: treasure-caught 2s ease-in-out;
+}
+
+@keyframes treasure-caught {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(180deg); }
+    100% { transform: scale(0) rotate(360deg); }
+}
+
+.gold-big {
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gold-small {
+    color: #FFA500;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    font-size: 1.5em;
+}
+
+.diamond {
+    color: #00BFFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.stone {
+    color: #696969;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    font-size: 1.2em;
+}
+
+.controls {
+    padding: 20px;
+    text-align: center;
+    background: #f0f0f0;
+}
+
+.btn {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #8B4513;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.instructions {
+    background: #f9f9f9;
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+    border-top: 1px solid #ddd;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    animation: modal-appear 0.5s ease;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content h2 {
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        width: 95%;
+        margin: 10px;
+    }
+
+    .game-info {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .game-area {
+        height: 400px;
+    }
+
+    .treasure {
+        font-size: 1.5em;
+    }
+}
