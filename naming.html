@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文取名神器 - 专业起名服务</title>
+    <meta name="description" content="专业的中文取名工具，基于五行八字、寓意内涵、音韵搭配等传统文化精髓，为您的宝宝起一个好名字">
+    <meta name="keywords" content="取名,起名,宝宝取名,中文取名,五行取名,八字起名">
+    <link rel="stylesheet" href="naming-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 网站头部 -->
+    <header class="site-header">
+        <nav class="nav-container">
+            <div class="logo">
+                <i class="fas fa-yin-yang"></i>
+                <span class="logo-text">取名神器</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">首页</a></li>
+                <li><a href="#naming" class="nav-link">免费取名</a></li>
+                <li><a href="#service" class="nav-link">服务介绍</a></li>
+                <li><a href="#contact" class="nav-link">联系我们</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 首页欢迎区 -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">中文取名神器</h1>
+                    <p class="hero-subtitle">基于传统文化与现代理念的专业取名服务</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fas fa-star"></i>
+                            <span>五行平衡</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-heart"></i>
+                            <span>寓意美好</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-music"></i>
+                            <span>音韵和谐</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-gem"></i>
+                            <span>文化内涵</span>
+                        </div>
+                    </div>
+                    <button class="cta-button" onclick="scrollToSection('naming')">
+                        <i class="fas fa-magic"></i>
+                        立即取名
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <div class="chinese-element">
+                        <div class="yin-yang">☯</div>
+                        <div class="decorative-text">
+                            <span class="chinese-char">福</span>
+                            <span class="chinese-char">禄</span>
+                            <span class="chinese-char">寿</span>
+                            <span class="chinese-char">喜</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 取名工具区 -->
+        <section id="naming" class="naming-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">智能取名工具</h2>
+                    <p class="section-subtitle">请填写以下信息，我们将为您生成专属好名</p>
+                </div>
+
+                <div class="naming-container">
+                    <form id="namingForm" class="naming-form">
+                        <!-- 基本信息 -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-user"></i>
+                                基本信息
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="surname">姓氏 <span class="required">*</span></label>
+                                    <input type="text" id="surname" name="surname" required placeholder="请输入姓氏" maxlength="2">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="gender">性别 <span class="required">*</span></label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="gender" value="male" required>
+                                            <span class="radio-custom"></span>
+                                            <i class="fas fa-mars"></i>男孩
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="gender" value="female" required>
+                                            <span class="radio-custom"></span>
+                                            <i class="fas fa-venus"></i>女孩
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 出生信息 -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-calendar"></i>
+                                出生信息
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="birthDate">出生日期</label>
+                                    <input type="date" id="birthDate" name="birthDate">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="birthTime">出生时辰</label>
+                                    <select id="birthTime" name="birthTime">
+                                        <option value="">请选择时辰</option>
+                                        <option value="zi">子时 (23:00-01:00)</option>
+                                        <option value="chou">丑时 (01:00-03:00)</option>
+                                        <option value="yin">寅时 (03:00-05:00)</option>
+                                        <option value="mao">卯时 (05:00-07:00)</option>
+                                        <option value="chen">辰时 (07:00-09:00)</option>
+                                        <option value="si">巳时 (09:00-11:00)</option>
+                                        <option value="wu">午时 (11:00-13:00)</option>
+                                        <option value="wei">未时 (13:00-15:00)</option>
+                                        <option value="shen">申时 (15:00-17:00)</option>
+                                        <option value="you">酉时 (17:00-19:00)</option>
+                                        <option value="xu">戌时 (19:00-21:00)</option>
+                                        <option value="hai">亥时 (21:00-23:00)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 取名偏好 -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-heart"></i>
+                                取名偏好
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nameLength">名字字数</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="nameLength" value="1">
+                                            <span class="radio-custom"></span>
+                                            单字名
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="nameLength" value="2" checked>
+                                            <span class="radio-custom"></span>
+                                            双字名
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="nameLength" value="both">
+                                            <span class="radio-custom"></span>
+                                            都可以
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="style">取名风格</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="style" value="classical">
+                                            <span class="checkbox-custom"></span>
+                                            古典诗意
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="style" value="modern">
+                                            <span class="checkbox-custom"></span>
+                                            现代时尚
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="style" value="elegant">
+                                            <span class="checkbox-custom"></span>
+                                            优雅大气
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="style" value="lucky">
+                                            <span class="checkbox-custom"></span>
+                                            吉祥如意
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="style" value="wisdom">
+                                            <span class="checkbox-custom"></span>
+                                            智慧才华
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="style" value="nature">
+                                            <span class="checkbox-custom"></span>
+                                            自然清新
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="avoidChars">避免使用的字</label>
+                                    <input type="text" id="avoidChars" name="avoidChars" placeholder="请输入不希望使用的字，如：病、苦、死等" maxlength="50">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="preferChars">希望包含的字</label>
+                                    <input type="text" id="preferChars" name="preferChars" placeholder="请输入希望包含的字，如：文、雅、智等" maxlength="50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 提交按钮 -->
+                        <div class="form-submit">
+                            <button type="submit" class="submit-button">
+                                <i class="fas fa-magic"></i>
+                                智能生成名字
+                            </button>
+                            <p class="submit-note">
+                                <i class="fas fa-info-circle"></i>
+                                系统将为您生成10个精选名字，每个名字都包含详细分析
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果展示区 -->
+        <section id="results" class="results-section hidden">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">取名结果</h2>
+                    <p class="section-subtitle">为您精心挑选的好名字</p>
+                </div>
+
+                <div class="results-container">
+                    <!-- 推荐名字列表 -->
+                    <div class="names-list" id="namesList">
+                        <!-- 名字卡片将通过JavaScript动态生成 -->
+                    </div>
+
+                    <!-- 重新生成按钮 -->
+                    <div class="results-actions">
+                        <button class="secondary-button" onclick="generateMore()">
+                            <i class="fas fa-sync"></i>
+                            再生成10个
+                        </button>
+                        <button class="secondary-button" onclick="scrollToSection('naming')">
+                            <i class="fas fa-edit"></i>
+                            修改条件
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 服务介绍区 -->
+        <section id="service" class="service-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">专业服务</h2>
+                    <p class="section-subtitle">为您提供全方位的取名解决方案</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="service-title">免费取名</h3>
+                        <p class="service-description">基于AI算法，结合传统文化，为您免费生成多个精选名字</p>
+                        <ul class="service-features">
+                            <li>10个精选名字</li>
+                            <li>基础寓意解释</li>
+                            <li>五行初步分析</li>
+                            <li>音韵搭配评估</li>
+                        </ul>
+                        <div class="service-price">免费</div>
+                    </div>
+
+                    <div class="service-card premium">
+                        <div class="service-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="service-title">专业定制</h3>
+                        <p class="service-description">资深起名师一对一服务，深度分析八字，定制专属好名</p>
+                        <ul class="service-features">
+                            <li>30个专业名字</li>
+                            <li>详细八字分析</li>
+                            <li>完整起名报告</li>
+                            <li>终身咨询服务</li>
+                            <li>起名师在线指导</li>
+                        </ul>
+                        <div class="service-price">￥299</div>
+                        <button class="service-button">立即咨询</button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="service-title">企业起名</h3>
+                        <p class="service-description">为企业、品牌、产品提供专业命名服务，助力商业成功</p>
+                        <ul class="service-features">
+                            <li>品牌名称策划</li>
+                            <li>商标可注册性</li>
+                            <li>市场调研分析</li>
+                            <li>多轮修改完善</li>
+                        </ul>
+                        <div class="service-price">￥999起</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系我们区 -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">联系我们</h2>
+                    <p class="section-subtitle">专业的取名服务，值得您的信赖</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fab fa-weixin"></i>
+                            <div class="contact-text">
+                                <h4>微信咨询</h4>
+                                <p>naming_master_2024</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fab fa-qq"></i>
+                            <div class="contact-text">
+                                <h4>QQ咨询</h4>
+                                <p>123456789</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-text">
+                                <h4>电话咨询</h4>
+                                <p>400-888-9999</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="contact-text">
+                                <h4>服务时间</h4>
+                                <p>9:00-21:00 (全年无休)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-qr">
+                        <div class="qr-placeholder">
+                            <i class="fab fa-weixin"></i>
+                            <p>微信二维码</p>
+                            <span>扫码添加专业起名师</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 网站底部 -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <i class="fas fa-yin-yang"></i>
+                    <span>取名神器</span>
+                </div>
+                <p class="footer-description">
+                    专业的中文取名服务平台，结合传统文化与现代理念，为您的宝宝起一个好名字。
+                </p>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024 取名神器. 保留所有权利.</p>
+                <p>让每个名字都有美好的寓意</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 名字详情模态框 -->
+    <div id="nameModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalNameTitle">名字详细分析</h3>
+                <button class="modal-close" onclick="closeNameModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalNameContent">
+                <!-- 详细分析内容将通过JavaScript动态生成 -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button" onclick="collectName()">
+                    <i class="fas fa-heart"></i>
+                    收藏此名
+                </button>
+                <button class="modal-button secondary" onclick="closeNameModal()">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载中提示 -->
+    <div id="loadingModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content loading-content">
+            <div class="loading-animation">
+                <div class="yin-yang-loader">☯</div>
+            </div>
+            <h3>正在为您生成好名字...</h3>
+            <p>请稍候，智能算法正在运算中</p>
+        </div>
+    </div>
+
+    <script src="naming-script.js"></script>
+</body>
+</html>
